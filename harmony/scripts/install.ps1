@@ -170,9 +170,18 @@ try {
 }
 
 $hap = Find-SignedHap
+Write-Host "Stopping HCode before install"
+& $hdc -t $target shell "aa force-stop com.hcode.matepad" | Out-Host
 Write-Host "Installing $hap"
-& $hdc -t $target install -r $hap
-if ($LASTEXITCODE) { throw "hdc install failed" }
+$installOut = & $hdc -t $target install -r $hap 2>&1 | Out-String
+Write-Host $installOut
+if ($LASTEXITCODE -or $installOut -match '(?i)error:|failed to install|Install failed') {
+  throw "hdc install failed"
+}
+
+# ArkWeb keeps the previous Web UI in the app cache after a HAP update.
+Write-Host "Clearing HCode cache so the new Web UI loads"
+& $hdc -t $target shell "bm clean -n com.hcode.matepad -c" | Out-Host
 
 if (-not $SkipLaunch) {
   Write-Host "Starting HCode"

@@ -31,13 +31,12 @@ fn scan_error_words(e: ScanError) -> &'static str {
     }
 }
 
-/// Product name on the connect screen while the local server signs the page in.
+/// HCode block wordmark on the connect screen, same scale as the old 160 pt OpenCode mark.
 fn brand_wordmark(p: &Pal) -> El {
-    row()
-        .w_full()
-        .justify_center()
-        .mb(16.0)
-        .child(text("HCode").key("server-connect-brand").font(TextStyle::new(28.0, 530.0).lh(36.0)).color(p.text))
+    let k = 160.0 / 234.0;
+    let (stem, weak) = crate::egg::hcode_logo_colors(p);
+    let logo = crate::egg::hcode_logo(k, stem, weak).key("server-connect-brand").role("img").label("HCode");
+    row().w_full().justify_center().mb(16.0).child(logo)
 }
 
 #[allow(deprecated)]

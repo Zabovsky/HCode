@@ -71,14 +71,16 @@ pub(super) fn column(s: &App, p: &Pal, selected: Option<&model::Project>, wide: 
     c.mt(56.0).pt(52.0).sticky_top(56.0).child(utility(p, true).mt(16.0).mb(32.0))
 }
 
-/// Product name on Home: HCode, not the upstream OpenCode mark.
+/// Product name on Home: the HCode block wordmark.
 pub(super) fn brand(p: &Pal) -> El {
+    let k = 28.0 / crate::egg::HCODE_WORDMARK_H;
+    let (stem, weak) = crate::egg::hcode_logo_colors(p);
     row()
         .key("home-brand")
         .w_full()
         .px(24.0)
         .pt(16.0)
-        .child(text("HCode").font(rune::TextStyle::new(20.0, 530.0).lh(28.0)).color(p.text))
+        .child(crate::egg::hcode_logo(k, stem, weak).key("home-brand-mark").role("img").label("HCode"))
 }
 
 /// `HomeUtilityNav`: Automations, Settings, Info and Help. Under the projects (`lg:flex-col lg:pr-3`, full-width

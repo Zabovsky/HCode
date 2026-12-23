@@ -1,18 +1,8 @@
 use super::*;
 
-/// Tablet/web HCode shows the product name; desktop keeps the OpenCode wordmark and egg.
+/// New-session wordmark: tablet/web draws the HCode block letters; desktop keeps the
+/// OpenCode egg wordmark.
 fn draft_brand(s: &App, p: &Pal, width: f32, above_h: Option<f32>) -> El {
-    #[cfg(target_arch = "wasm32")]
-    {
-        let _ = (s, width, above_h);
-        return row()
-            .key("draft-brand")
-            .w_full()
-            .pt(above_h.unwrap_or(48.0))
-            .justify_center()
-            .child(text("HCode").font(rune::TextStyle::new(28.0, 530.0).lh(36.0)).color(p.text));
-    }
-    #[cfg(not(target_arch = "wasm32"))]
     crate::egg::view::wordmark(s, p, width, above_h.map(|a| 48.0 + a), p.dark)
 }
 
