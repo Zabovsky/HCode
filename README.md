@@ -76,6 +76,8 @@ pwsh harmony/scripts/install.ps1
 
 Or double-click [`build.bat`](./build.bat) in the repository root. That file always rebuilds the Web UI, Node payload, and HAP, then installs the app.
 
+If the tablet still shows the previous Web UI after an update, double-click [`clear-cache.bat`](./clear-cache.bat). It stops HCode, clears the app cache, and starts it again.
+
 The script installs dependencies, builds the Web UI and linux-arm64 Node payload, assembles a signed HAP, installs it with `hdc`, and starts `com.hcode.matepad`. Rebuild everything with `-Rebuild`.
 
 The first signed build needs a one-time DevEco debug signature for `com.hcode.matepad`. Open [`harmony/`](./harmony) in DevEco Studio, enable automatic signing, then rerun the script. Keep certificate paths and passwords out of git.

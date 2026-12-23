@@ -76,6 +76,8 @@ pwsh harmony/scripts/install.ps1
 
 也可以双击仓库根目录的 [`build.bat`](./build.bat)。该文件会始终重编 Web UI、Node 包和 HAP，然后安装应用。
 
+如果更新后平板仍显示旧的 Web UI，请双击 [`clear-cache.bat`](./clear-cache.bat)。它会停止 HCode、清除应用缓存并重新启动。
+
 脚本会安装依赖、构建 Web UI 和 linux-arm64 Node 包、组装已签名 HAP、通过 `hdc` 安装并启动 `com.hcode.matepad`。全量重编使用 `-Rebuild`。
 
 第一次签名构建需要在 DevEco Studio 中打开 [`harmony/`](./harmony)，为 `com.hcode.matepad` 启用自动签名，然后重新运行脚本。证书路径和密码不要提交到 git。
