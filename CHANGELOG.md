@@ -1,6 +1,34 @@
 # Changelog
 
-Release notes for OpenCode V2, newest first.
+Release notes for HCode, newest first.
+
+HCode is an independent fork of [OpenCode](https://github.com/anomalyco/opencode). The engine snapshot in this tree is OpenCode v2.6.7. Upstream engine notes are preserved below.
+
+## Unreleased — 2026-12-23
+
+### Highlights
+
+- Native HarmonyOS app `com.hcode.matepad` for MatePad Edge tablets and 2-in-1s. The HAP starts `libhcodenode.so`, loads the on-device Node runtime, and opens the agent UI in ArkWeb.
+- Local HCode server on `127.0.0.1:4096`, with Node logs in `filesDir/hcode-node.log` inside the app sandbox.
+- Project docs now describe HCode: root README files for English, Russian, and Chinese, plus contributing and agent notes for the tablet build.
+
+### HarmonyOS
+
+- Added the `harmony/` app: ArkTS shell, ArkWeb view, and a native child process that boots `boot.mjs` with the packaged Node payload.
+- Added `harmony/scripts/prepare.ps1` to copy `libnode.so.147`, `libc++_shared.so`, and the linux-arm64 Node payload into the HAP.
+- Added `harmony/scripts/install.ps1` to build the HAP and install it on a connected tablet from a cloned repository.
+- The native runtime sets `HOME` and XDG directories inside the app sandbox, disables auto-update, and marks the client as `harmonyos`.
+- `boot.mjs` maps `process.platform` from `openharmony` to `linux` so the engine payload can start on the tablet.
+
+### Docs
+
+- Rewrote root README files for the HCode tablet build and dropped unused OpenCode locale READMEs.
+- Documented HAP build, on-device verification, and contributor rules for the HarmonyOS port.
+- Documented one-command tablet install.
+
+## Upstream OpenCode engine
+
+Engine history from OpenCode V2, newest first.
 
 ## v2.6.7 — 2026-12-22
 

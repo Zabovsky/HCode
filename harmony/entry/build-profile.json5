@@ -1,0 +1,55 @@
+{
+  "apiType": "stageMode",
+  "buildOption": {
+    "externalNativeOptions": {
+      "path": "./src/main/cpp/CMakeLists.txt",
+      "arguments": "",
+      "cppFlags": "-std=c++20"
+    },
+    "nativeLib": {
+      "collectAllLibs": true
+    },
+    "resOptions": {
+      "copyCodeResource": {
+        "enable": false
+      }
+    }
+  },
+  "buildOptionSet": [
+    {
+      "name": "debug",
+      "nativeLib": {
+        "collectAllLibs": true,
+        "debugSymbol": {
+          "strip": false,
+          "exclude": []
+        }
+      }
+    },
+    {
+      "name": "release",
+      "nativeLib": {
+        "collectAllLibs": true,
+        "debugSymbol": {
+          "strip": true,
+          "exclude": []
+        }
+      },
+      "arkOptions": {
+        "obfuscation": {
+          "ruleOptions": {
+            "enable": false,
+            "files": [
+              "./obfuscation-rules.txt"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "targets": [
+    {
+      "name": "default"
+    }
+  ]
+}

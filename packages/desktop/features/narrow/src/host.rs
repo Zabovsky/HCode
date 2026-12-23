@@ -161,6 +161,10 @@ pub trait NarrowHost: opencode_kernel::AppEnv {
 
     /// Opens the Settings screen (after the tabs drawer finishes sliding out).
     fn open_settings(&mut self) {}
+    /// Opens in-app Help / Info (from the tabs drawer).
+    fn open_help(&mut self, tx: &mut Tx) {
+        let _ = tx;
+    }
     /// Starts a new session (from the tabs drawer).
     fn new_session(&mut self, tx: &mut Tx) {
         let _ = tx;

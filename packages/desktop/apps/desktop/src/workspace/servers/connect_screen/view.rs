@@ -11,7 +11,6 @@ use super::super::machine::{self, Error, Event, Field, Method};
 use super::{CONNECT_SCREEN, Mode, ScreenEvent, dispatch_form, dispatch_screen, submit_form};
 use crate::App;
 use crate::palette::{Pal, kit};
-use crate::surfaces::egg::{WORDMARK_RECTS, wordmark_rect};
 
 fn error_words(e: &Error) -> String {
     match e {
@@ -32,19 +31,13 @@ fn scan_error_words(e: ScanError) -> &'static str {
     }
 }
 
-/// 160 pt OpenCode wordmark matching `@opencode/ui/wordmark` (`screen.css:19-23`).
+/// Product name on the connect screen while the local server signs the page in.
 fn brand_wordmark(p: &Pal) -> El {
-    let w = 160.0_f32;
-    let k = w / 234.0;
-    let h = 42.0 * k;
-    let stem: Color = p.text.alpha(if p.dark { 0.28 } else { 0.22 });
-    let weak: Color = p.text.alpha(if p.dark { 0.12 } else { 0.08 });
-    let mut logo = el().key("server-connect-brand").role("img").label("OpenCode").size(w, h).dir(Direction::Ltr);
-    for &packed in &WORDMARK_RECTS {
-        let (x, y, rw, rh, counter) = wordmark_rect(packed);
-        logo = logo.child(el().absolute(x * k, y * k).size(rw * k, rh * k).fill(if counter { weak } else { stem }));
-    }
-    row().w_full().justify_center().mb(16.0).child(logo)
+    row()
+        .w_full()
+        .justify_center()
+        .mb(16.0)
+        .child(text("HCode").key("server-connect-brand").font(TextStyle::new(28.0, 530.0).lh(36.0)).color(p.text))
 }
 
 #[allow(deprecated)]

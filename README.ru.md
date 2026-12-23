@@ -1,114 +1,96 @@
 <p align="center">
-  <a href="https://opencode.ai">
-    <picture>
-      <source srcset=".github/assets/logo-ornate-dark.svg" media="(prefers-color-scheme: dark)">
-      <source srcset=".github/assets/logo-ornate-light.svg" media="(prefers-color-scheme: light)">
-      <img src=".github/assets/logo-ornate-light.svg" alt="OpenCode logo">
-    </picture>
-  </a>
+  <img src="assets/logo.png" alt="HCode" width="128" />
 </p>
-<p align="center">Открытый AI-агент для программирования.</p>
+
+<h1 align="center">HCode</h1>
+
+<p align="center">Независимый HarmonyOS-форк OpenCode для Huawei MatePad Edge.</p>
+
 <p align="center">
-  <a href="https://opencode.ai/discord"><img alt="Discord" src="https://img.shields.io/discord/1391832426048651334?style=flat-square&label=discord" /></a>
-  <a href="https://www.npmjs.com/package/@opencode/cli"><img alt="npm" src="https://img.shields.io/npm/v/@opencode/cli?style=flat-square" /></a>
-  <a href="https://github.com/anomalyco/opencode/actions/workflows/release.yml"><img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/anomalyco/opencode/release.yml?style=flat-square&branch=dev" /></a>
+  <a href="https://github.com/Zabovsky/HCode">GitHub</a> ·
+  <a href="https://github.com/anomalyco/opencode">исходный OpenCode</a> ·
+  <a href="https://github.com/Zabovsky/HCode/issues">Issues</a>
 </p>
 
 <p align="center">
   <a href="README.md">English</a> |
-  <a href="README.zh.md">简体中文</a> |
-  <a href="README.zht.md">繁體中文</a> |
-  <a href="README.ko.md">한국어</a> |
-  <a href="README.de.md">Deutsch</a> |
-  <a href="README.es.md">Español</a> |
-  <a href="README.fr.md">Français</a> |
-  <a href="README.it.md">Italiano</a> |
-  <a href="README.da.md">Dansk</a> |
-  <a href="README.ja.md">日本語</a> |
-  <a href="README.pl.md">Polski</a> |
   <a href="README.ru.md">Русский</a> |
-  <a href="README.bs.md">Bosanski</a> |
-  <a href="README.ar.md">العربية</a> |
-  <a href="README.no.md">Norsk</a> |
-  <a href="README.br.md">Português (Brasil)</a> |
-  <a href="README.th.md">ไทย</a> |
-  <a href="README.tr.md">Türkçe</a> |
-  <a href="README.uk.md">Українська</a> |
-  <a href="README.bn.md">বাংলা</a> |
-  <a href="README.gr.md">Ελληνικά</a> |
-  <a href="README.vi.md">Tiếng Việt</a>
+  <a href="README.zh.md">简体中文</a> |
+  <a href="README.zht.md">繁體中文</a>
 </p>
 
-[![OpenCode Terminal UI](services/site/public/v1/docs/assets/lander/screenshot.png)](https://opencode.ai)
+**HCode** — независимый форк [OpenCode](https://github.com/anomalyco/opencode). Канонический репозиторий: [github.com/Zabovsky/HCode](https://github.com/Zabovsky/HCode). Основное направление проекта — нативный запуск агента на планшете: внутри HAP работает Node-сервер HCode, а интерфейс открывается во встроенном ArkWeb.
 
----
+HCode развивается отдельно от команды OpenCode.
 
-### Установка
+## Репозиторий
 
-```bash
-# YOLO
-curl -fsSL https://opencode.ai/v2/install | bash
+Ищите на GitHub полное имя `Zabovsky/HCode` или откройте [https://github.com/Zabovsky/HCode](https://github.com/Zabovsky/HCode). Поиск GitHub по умолчанию скрывает форки, поэтому репозиторий находится и запросом `fork:true Zabovsky/HCode`.
 
-# Менеджеры пакетов
-npm i -g @opencode/cli@latest      # или bun/pnpm/yarn
-brew install anomalyco/tap/opencode-v2 # macOS и Linux (рекомендуем, всегда актуально)
-brew install opencode              # macOS и Linux (официальная формула brew, обновляется реже)
-sudo pacman -S opencode            # Arch Linux (Stable)
-paru -S opencode-beta              # Arch Linux (Latest from AUR)
-mise use -g opencode               # любая ОС
-nix run github:anomalyco/opencode  # Nix
+```powershell
+git clone https://github.com/Zabovsky/HCode.git
+cd HCode
 ```
 
-> [!TIP]
-> Перед установкой удалите версии старше 0.1.x.
+Ветка по умолчанию: `dev`. Исходный проект: [anomalyco/opencode](https://github.com/anomalyco/opencode). Issues и pull request’ы — в [Zabovsky/HCode](https://github.com/Zabovsky/HCode/issues).
 
-### Десктопное приложение (BETA)
+## Как это работает
 
-OpenCode также доступен как десктопное приложение. Скачайте его с [opencode.ai/download](https://opencode.ai/download).
+1. Приложение `com.hcode.matepad` стартует на планшете.
+2. ArkTS запускает нативный child-процесс `libhcodenode.so`.
+3. Процесс поднимает `libnode.so` и сервер HCode на `127.0.0.1:4096`.
+4. ArkWeb открывает локальный Web UI агента.
 
-| Платформа             | Загрузка                           |
-| --------------------- | ---------------------------------- |
-| macOS (Apple Silicon) | `opencode-desktop-mac-arm64.dmg`   |
-| macOS (Intel)         | `opencode-desktop-mac-x64.dmg`     |
-| Windows               | `opencode-desktop-win-x64.exe`     |
-| Linux                 | `.deb`, `.rpm` или AppImage        |
+Целевые устройства: планшеты и 2-in-1 на HarmonyOS, ABI `arm64-v8a`.
 
-```bash
-# macOS (Homebrew)
-brew install --cask opencode-desktop
+## Структура
+
+| Путь | Назначение |
+| --- | --- |
+| [`harmony/`](./harmony) | Нативное HarmonyOS-приложение: ArkTS, ArkWeb, NAPI-мост к Node |
+| [`harmony/scripts/install.ps1`](./harmony/scripts/install.ps1) | Собирает HAP и ставит его на подключённый планшет |
+| [`harmony/scripts/prepare.ps1`](./harmony/scripts/prepare.ps1) | Копирует `libnode` и Node-пакет HCode в HAP |
+| [`packages/`](./packages) | Движок агента: CLI, сервер, Web UI, провайдеры |
+| [`packages/cli`](./packages/cli) | Сборка Node-пакета, который кладётся в приложение |
+| [`packages/desktop`](./packages/desktop) | Сборка Web UI, который открывается в ArkWeb |
+
+## Требования
+
+Сборка идёт на Windows-ПК, затем HAP ставится на подключённый планшет.
+
+- [Bun](https://bun.sh) 1.4.4 или новее
+- [DevEco Studio](https://developer.huawei.com/consumer/cn/deveco-studio/) с HarmonyOS SDK `6.1.1(24)`
+- Rust с целью `wasm32-unknown-unknown` и `wasm-bindgen-cli` той же версии, что в `packages/desktop/Cargo.lock`
+- `hdc` из HarmonyOS SDK, планшет с включённой отладкой по USB
+- PowerShell 7 для скриптов `web.ps1` и `prepare.ps1`
+
+## Установка на планшет
+
+Из корня репозитория после клонирования:
+
+```powershell
+git clone https://github.com/Zabovsky/HCode.git
+cd HCode
+pwsh harmony/scripts/install.ps1
 ```
 
-#### Каталог установки
+Скрипт ставит зависимости, собирает Web UI и Node-пакет linux-arm64, подписывает HAP, устанавливает его через `hdc` и запускает `com.hcode.matepad`. Полная пересборка: `-Rebuild`.
 
-Скрипт установки устанавливает OpenCode в `$HOME/.opencode/bin`.
+Для первой подписанной сборки один раз откройте [`harmony/`](./harmony) в DevEco Studio и включите автоматическую подпись `com.hcode.matepad`, затем снова запустите скрипт. Пути сертификатов и пароли в git не попадают.
 
-### Agents
+После запуска приложение само поднимает локальный сервер и открывает интерфейс. Лог Node пишется в `filesDir/hcode-node.log` внутри песочницы приложения.
 
-В OpenCode есть два встроенных агента, между которыми можно переключаться клавишей `Tab`.
+## Разработка движка
 
-- **build** - По умолчанию, агент с полным доступом для разработки
-- **plan** - Агент только для чтения для анализа и изучения кода
-  - По умолчанию запрещает редактирование файлов
-  - Запрашивает разрешение перед выполнением bash-команд
-  - Идеален для изучения незнакомых кодовых баз или планирования изменений
+На ПК движок по-прежнему собирается и запускается как OpenCode:
 
-Также включен сабагент **general** для сложных поисков и многошаговых задач.
-Он используется внутренне и может быть вызван в сообщениях через `@general`.
+```powershell
+bun install
+bun dev
+```
 
-Подробнее об [agents](https://opencode.ai/docs/agents).
+TUI: `bun dev [directory]`. Документация по внутреннему устройству пакетов лежит в [`AGENTS.md`](./AGENTS.md).
 
-### Документация
+## Лицензия
 
-Больше информации о том, как настроить OpenCode: [**наши docs**](https://opencode.ai/docs).
-
-### Вклад
-
-Если вы хотите внести вклад в OpenCode, прочитайте [contributing docs](./CONTRIBUTING.md) перед тем, как отправлять pull request.
-
-### Разработка на базе OpenCode
-
-Если вы делаете проект, связанный с OpenCode, и используете "opencode" как часть имени (например, "opencode-dashboard" или "opencode-mobile"), добавьте примечание в README, чтобы уточнить, что проект не создан командой OpenCode и не аффилирован с нами.
-
----
-
-**Присоединяйтесь к нашему сообществу** [Discord](https://discord.gg/opencode) | [X.com](https://x.com/opencode)
+Код распространяется по [MIT](./LICENSE). HCode — независимый форк OpenCode, опубликованный на [github.com/Zabovsky/HCode](https://github.com/Zabovsky/HCode).

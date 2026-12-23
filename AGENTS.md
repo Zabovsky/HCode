@@ -1,3 +1,16 @@
+# HCode
+
+- This repository is HCode, an independent OpenCode fork. The product target is a native HarmonyOS app on Huawei MatePad Edge: `harmony/` packages the Node server into the HAP, and ArkWeb opens the local Web UI.
+- Follow [`README.md`](./README.md) for HAP build, install, and on-device runtime steps. From a clone, `pwsh harmony/scripts/install.ps1` builds and installs the tablet app. Root [`CHANGELOG.md`](./CHANGELOG.md) and [`CONTRIBUTING.md`](./CONTRIBUTING.md) describe HCode, then inherit OpenCode engine history and package rules.
+- Native app sources live in `harmony/entry/src/main/ets`, `harmony/entry/src/main/cpp/main.cpp`, and `harmony/entry/src/main/resources/resfile/hcode/boot.mjs`. `boot.mjs` is source. Generated payload files `opencode.mjs` and `assets/` are build output.
+- Rebuild the tablet payload with `pwsh harmony/scripts/prepare.ps1` after building the Rune Web UI and the linux-arm64 Node bundle. Do not hand-edit copied `libnode` binaries or generated payload files.
+- The on-device server binds `127.0.0.1:4096`. Node logs go to `filesDir/hcode-node.log` inside the app sandbox. `OPENCODE_CLIENT=harmonyos` and `OPENCODE_DISABLE_AUTOUPDATE=1` are set by the native child process.
+- Keep local DevEco signing material out of commits and docs. `harmony/build-profile.json5` may contain machine-local certificate paths and passwords.
+- Do not commit tablet debug dumps such as `.tmp-hcode-screen.png`, `.tmp-hcode-screen2.png`, or `.tmp-hcode-layout.json`. Recreate them with `hdc` only while debugging, then delete them.
+- Root README files are English, Russian, Simplified Chinese, and Traditional Chinese only.
+
+# OpenCode engine
+
 - After changing the public Protocol or Server `HttpApi`, run `bun run generate` from `packages/client` (it also regenerates the Rust client's API files in `packages/cli-rs`, which needs `rustfmt`). Do not edit generated client files directly.
 - Keep `@opencode/ai` (`packages/ai`) and `opencode-ai` (`packages/ai-rs`) in sync at all times; see `packages/ai/AGENTS.md` and `packages/ai-rs/AGENTS.md`.
 - Keep runtime dependencies directed from Schema to Core and Protocol, then from Core and Protocol to Server. Client runtime code may depend on Schema and Protocol but never Core or Server; `sdk` composes Client, Core, and Server.

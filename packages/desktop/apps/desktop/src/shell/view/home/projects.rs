@@ -71,7 +71,17 @@ pub(super) fn column(s: &App, p: &Pal, selected: Option<&model::Project>, wide: 
     c.mt(56.0).pt(52.0).sticky_top(56.0).child(utility(p, true).mt(16.0).mb(32.0))
 }
 
-/// `HomeUtilityNav`: Automations, Settings and Help. Under the projects (`lg:flex-col lg:pr-3`, full-width
+/// Product name on Home: HCode, not the upstream OpenCode mark.
+pub(super) fn brand(p: &Pal) -> El {
+    row()
+        .key("home-brand")
+        .w_full()
+        .px(24.0)
+        .pt(16.0)
+        .child(text("HCode").font(rune::TextStyle::new(20.0, 530.0).lh(28.0)).color(p.text))
+}
+
+/// `HomeUtilityNav`: Automations, Settings, Info and Help. Under the projects (`lg:flex-col lg:pr-3`, full-width
 /// rows `gap-1`), or along Home's foot, one at each end.
 pub(super) fn utility(p: &Pal, stacked: bool) -> El {
     let automations = nav_row(p, "home-automations", &crate::automations::CLOCK, t!("automations.title"))
@@ -81,8 +91,11 @@ pub(super) fn utility(p: &Pal, stacked: bool) -> El {
             s.toggle_settings(tx);
         }
     });
-    let help = nav_row(p, "home-help", &ic::HELP, t!("sidebar.help")).on_press(|_: &mut App, tx: &mut Tx| {
-        crate::open_in::open_external(tx, "https://opencode.ai/desktop-feedback");
+    let help = nav_row(p, "home-help", &ic::HELP, t!("sidebar.help")).on_press(|s: &mut App, tx: &mut Tx| {
+        crate::info::open(s, tx);
+    });
+    let info = nav_row(p, "home-info", &ic::INFO, t!("rune.hcode.info")).on_press(|s: &mut App, tx: &mut Tx| {
+        crate::info::open(s, tx);
     });
     if stacked {
         return col()
@@ -92,10 +105,11 @@ pub(super) fn utility(p: &Pal, stacked: bool) -> El {
             .gap(4.0)
             .child(automations.w_full())
             .child(settings.w_full())
+            .child(info.w_full())
             .child(help.w_full());
     }
     // `[&>button]:w-auto`: each as wide as its icon and label.
-    row().w_full().gap(4.0).justify_between().child(automations).child(settings).child(help)
+    row().w_full().gap(4.0).justify_between().child(automations).child(settings).child(info).child(help)
 }
 
 /// `HomeProjectNavButton`: 28 tall, `px-1.5 gap-2`, the normal (16 pt) icon in icon-muted, the

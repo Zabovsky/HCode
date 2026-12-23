@@ -1,78 +1,76 @@
-# Contributing to OpenCode
+# Contributing to HCode
+
+HCode is an independent fork of [OpenCode](https://github.com/anomalyco/opencode). The project focus is a native HarmonyOS app for Huawei MatePad Edge: the HAP starts a local Node server, and ArkWeb opens the agent UI.
 
 The changes most likely to be accepted are:
 
-- Bug fixes
-- Additional LSPs and formatters
-- LLM performance improvements
-- Environment-specific fixes
-- Missing standard behavior
+- HarmonyOS app, packaging, and on-device runtime fixes
+- Bug fixes in the agent engine
+- Environment-specific fixes for the tablet
 - Documentation improvements
 
-UI and core product features require design review before implementation. If you are unsure whether a change fits, ask a maintainer or choose an issue labeled [`help wanted`](https://github.com/anomalyco/opencode/issues?q=is%3Aissue%20state%3Aopen%20label%3Ahelp-wanted), [`good first issue`](https://github.com/anomalyco/opencode/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22good%20first%20issue%22), [`bug`](https://github.com/anomalyco/opencode/issues?q=is%3Aissue%20state%3Aopen%20label%3Abug), or [`perf`](https://github.com/anomalyco/opencode/issues?q=is%3Aopen%20is%3Aissue%20label%3A%22perf%22).
-
-Want to take on an issue? Leave a comment and a maintainer may assign it unless it is already being worked on.
+If you are unsure whether a change fits, open an issue on [Zabovsky/HCode](https://github.com/Zabovsky/HCode/issues) first.
 
 > [!NOTE]
-> PRs that ignore these guardrails will likely be closed.
-
-## Adding Providers
-
-New providers should rarely require OpenCode changes. Add the provider to [models.dev](https://github.com/anomalyco/models.dev) first.
+> PRs that mix unrelated engine refactors with tablet packaging changes are hard to review. Keep each PR focused.
 
 ## Development
 
-OpenCode requires the Bun version in the `packageManager` field of [`package.json`](./package.json) or newer. From the repository root:
+Build the HarmonyOS app on a Windows PC, then install the HAP on a connected tablet. Full commands are in [`README.md`](./README.md).
 
-```bash
+Requirements:
+
+- [Bun](https://bun.sh) 1.4.4 or newer
+- [DevEco Studio](https://developer.huawei.com/consumer/cn/deveco-studio/) with HarmonyOS SDK `6.1.1(24)`
+- Rust with `wasm32-unknown-unknown` and `wasm-bindgen-cli` matching `packages/desktop/Cargo.lock`
+- `hdc` from the HarmonyOS SDK
+- PowerShell 7 for `web.ps1` and `prepare.ps1`
+
+Typical HAP flow from the repository root:
+
+```powershell
+pwsh harmony/scripts/install.ps1
+```
+
+The first signed build needs a one-time DevEco debug signature for `com.hcode.matepad`. Open [`harmony/`](./harmony), enable automatic signing, then rerun the script.
+
+On a PC the engine still runs like OpenCode:
+
+```powershell
 bun install
-bun dev [directory]
+bun dev
 ```
 
-`bun dev` runs the V2 CLI and TUI. Pass a directory to open another project, or `.` to open this repository.
+`bun dev` starts the V2 CLI and TUI. Pass a directory to open another project, or `.` to open this repository.
 
-To test a development TUI against your installed OpenCode V2 background service and live sessions:
+For the Rune Web UI in `packages/desktop`, always run Cargo and `scripts/*` with `packages/desktop` as the working directory. Never pass `--manifest-path packages/desktop/Cargo.toml` from the monorepo root:
 
-```bash
-bun run dev:live [directory]
+```powershell
+cd packages/desktop
+pwsh scripts/web.ps1
 ```
 
-Other interfaces have root scripts (run the backend alongside the client in separate terminals when developing against a local server):
+### Layout
 
-```bash
-bun dev serve --port 4096
-bun run dev:desktop
-bun run dev:site
-```
-
-For **OpenCode (Rune)** in `packages/desktop`, always run Cargo and `scripts/*` commands with `packages/desktop` as the working directory — never pass `--manifest-path packages/desktop/Cargo.toml` from the monorepo root:
-
-```bash
-# Fast native desktop iteration (macOS / Linux)
-cd packages/desktop && scripts/dev-fast.sh
-# Fast native desktop iteration (Windows PowerShell)
-cd packages/desktop && pwsh scripts/dev-fast.ps1
-# WebGPU browser app (wasm32)
-cd packages/desktop && pwsh scripts/web.ps1
-```
-
-When compiling `packages/cli` (`cd packages/cli && bun run build` or `bun run build:node`), the build embeds the Rune Web bundle from `packages/desktop/target/web` (`index.html`, `boot.js`, `app.js`, `app_bg.wasm`). Build it first with `cd packages/desktop && pwsh scripts/web.ps1 -NoServe` (or point `OPENCODE_WEB_DIR` at a prebuilt bundle), or pass `--skip-web-ui` (`bun run script/build.ts --single --skip-web-ui`) for a headless CLI binary without embedded web UI assets.
-
-### Packages
-
+- `harmony/`: native HarmonyOS app, ArkWeb shell, and the NAPI child process that loads Node
+- `harmony/scripts/install.ps1`: builds the HAP and installs it on a connected tablet
+- `harmony/scripts/prepare.ps1`: copies `libnode`, C++ runtime, and the HCode Node payload into the HAP
 - `packages/schema`: shared wire and storage contracts
 - `packages/core`: domain behavior and persistence
 - `packages/protocol`: public API definitions
 - `packages/server`: HTTP server and runtime composition
 - `packages/client`: generated TypeScript clients
-- `packages/cli`: command-line entrypoint and service lifecycle
-- `packages/tui`: terminal interface
-- `packages/desktop`: OpenCode (Rune) native desktop and WebGPU browser workspace (Rust)
+- `packages/cli`: command-line entrypoint and Node payload used by the tablet app
+- `packages/tui`: terminal interface for PC engine development
+- `packages/desktop`: Rune workspace that builds the Web UI opened in ArkWeb
 - `packages/plugin`: plugin API
+
+Generated HAP payload files (`opencode.mjs`, `assets/`, `harmony/entry/libs`) stay out of git. Rebuild them with `pwsh harmony/scripts/install.ps1`.
 
 ### Verification
 
-Run typechecks, and tests where defined, from the affected package rather than the repository root:
+- For `harmony/` changes, build the HAP, install it on the tablet, and confirm the local server starts and ArkWeb opens the UI. Node logs go to `filesDir/hcode-node.log` in the app sandbox.
+- For engine packages, run typechecks and tests from the affected package rather than the repository root:
 
 ```bash
 cd packages/core
@@ -80,7 +78,7 @@ bun run test
 bun typecheck
 ```
 
-Follow package-specific instructions in nearby `AGENTS.md` files. Note that `packages/desktop` (OpenCode Rune) has no automated tests by policy; verify changes there by running the app and `cd packages/desktop && scripts/guardrails.sh` (or `pwsh scripts/guardrails.ps1` on Windows) — see [`packages/desktop/AGENTS.md`](./packages/desktop/AGENTS.md). After changing the public Protocol or Server `HttpApi`, run `bun run generate` from `packages/client`; never edit generated client files directly.
+Follow package-specific instructions in nearby `AGENTS.md` files. `packages/desktop` has no automated tests by policy; verify Web UI changes by running `cd packages/desktop && pwsh scripts/guardrails.ps1` and rebuilding the bundle. After changing the public Protocol or Server `HttpApi`, run `bun run generate` from `packages/client`; never edit generated client files directly.
 
 Follow the repository [style guide](./AGENTS.md).
 
@@ -88,9 +86,9 @@ Follow the repository [style guide](./AGENTS.md).
 
 ### Link Issues When Required
 
-Bug fixes, chores, and tests must reference an existing issue. Documentation, refactor, and feature PRs are exempt from the automated linked-issue check. When required, use `Fixes #123` or `Closes #123` in the PR description.
+Bug fixes, chores, and tests should reference an existing issue. Documentation, refactor, and feature PRs are exempt. When required, use `Fixes #123` or `Closes #123` in the PR description.
 
-Before implementing new functionality, open a feature request describing the problem, why it belongs in OpenCode, and your proposed approach if you have one. Wait for design approval before opening the implementation PR.
+Before implementing new tablet or product functionality, open a feature request describing the problem, why it belongs in HCode, and the proposed approach if you have one.
 
 Base branches on `dev` and complete the provided pull request template.
 
@@ -104,7 +102,7 @@ Base branches on `dev` and complete the provided pull request template.
 
 ### Keep It Brief
 
-Long, AI-generated PR descriptions and issues may be ignored. Write a short explanation in your own words. If the change cannot be explained briefly, the PR may be too large.
+Write a short explanation in your own words. If the change cannot be explained briefly, the PR may be too large.
 
 ### Use Conventional Titles
 
@@ -113,11 +111,9 @@ Use `type(scope): summary`. Supported types are `feat`, `fix`, `docs`, `chore`, 
 Examples:
 
 - `docs: update contributing guide`
-- `fix(tui): restore scroll position`
-- `feat(desktop): add workspace search`
+- `fix(harmony): wait for the local server before opening ArkWeb`
+- `feat(cli): package the linux-arm64 Node payload`
 
 ## Issues
 
-Bug reports and feature requests must use their issue templates. Blank issues are not allowed; ask support and how-to questions in the [Discord community](https://discord.gg/opencode).
-
-Automated checks flag missing templates, placeholder text, AI-generated walls of text, and missing meaningful content. You have two hours to correct a flagged issue before it closes automatically. Ask a maintainer if an issue was flagged incorrectly.
+Use the repository issue tracker for bug reports and feature requests. Include the tablet model, HarmonyOS version, and `hcode-node.log` when the report is about the on-device app.

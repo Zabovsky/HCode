@@ -400,5 +400,11 @@
   "rune.sections.addTo": "Добавить в раздел",
   "rune.sidebar.unsentDraft": "Неотправленный черновик",
   "rune.settings.appearance.row.screenReader.title": "Программа чтения с экрана",
-  "rune.settings.appearance.row.screenReader.description": "Объявлять статус чата и включать поддержку программ чтения с экрана или определять автоматически"
+  "rune.settings.appearance.row.screenReader.description": "Объявлять статус чата и включать поддержку программ чтения с экрана или определять автоматически",
+  "rune.hcode.info": "Инфо",
+  "rune.hcode.info.title": "HCode",
+  "rune.hcode.info.body": "HCode — независимый HarmonyOS-форк OpenCode для Huawei MatePad Edge. Агент работает на планшете: Node-сервер находится внутри приложения, интерфейс открывается в ArkWeb. HCode развивается отдельно от команды OpenCode.",
+  "rune.hcode.help.body": "Справка открывается в приложении. Кнопка «Назад» на панели планшета возвращает с GitHub или другого сайта. Вход выполняется на локальный сервер HCode на этом устройстве.",
+  "rune.hcode.info.repo": "HCode на GitHub",
+  "rune.hcode.info.upstream": "Исходный OpenCode"
 }

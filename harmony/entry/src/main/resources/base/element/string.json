@@ -1,0 +1,20 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "HCode native HarmonyOS client"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "HCode"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "HCode"
+    },
+    {
+      "name": "internet_reason",
+      "value": "Need network access for model providers and the local HCode server."
+    }
+  ]
+}

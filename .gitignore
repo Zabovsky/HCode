@@ -38,3 +38,20 @@ tsconfig.tsbuildinfo
 
 # Legal drafts pending review are kept outside the repository; never copy them in.
 legal-drafts-private/
+
+# HarmonyOS native tablet port
+harmony/oh_modules
+harmony/**/build
+harmony/.hvigor
+.hvigor
+harmony/.idea
+harmony/**/.cxx
+harmony/local.properties
+harmony/build-profile.json5
+harmony/entry/libs
+harmony/entry/src/main/resources/resfile/hcode/opencode.mjs
+harmony/entry/src/main/resources/resfile/hcode/assets
+
+# Local tablet debug dumps from hdc/uitest
+.tmp-hcode-*
+

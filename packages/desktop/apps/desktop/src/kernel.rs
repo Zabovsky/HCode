@@ -274,6 +274,7 @@ pub fn build() -> Kernel<App> {
     b.with_feature(&crate::tabs::strip_motion::StripMotionFeature);
     b.with_feature(&crate::shell::navigation::NewNavigationFeature);
     b.with_feature(&crate::plugin_host::PluginHostFeature);
+    b.with_feature(&crate::info::InfoFeature);
     use crate::overlays::{escape_band, layer};
     macro_rules! pal_overlay {
         ($id:expr, $layer:expr, |$s:ident, $p:ident, $cx:ident| $body:expr) => {

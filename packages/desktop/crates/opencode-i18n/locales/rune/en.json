@@ -886,5 +886,11 @@
   "rune.settings.followUp.unbound": "Choose whether to queue follow-ups or steer the current turn.",
   "rune.settings.shortcuts.promptNeedsModifier": "Use a modifier key, Enter, or a function key for prompt shortcuts.",
   "rune.settings.appearance.row.screenReader.title": "Screen reader",
-  "rune.settings.appearance.row.screenReader.description": "Announce chat status and enable screen reader support, or detect automatically"
+  "rune.settings.appearance.row.screenReader.description": "Announce chat status and enable screen reader support, or detect automatically",
+  "rune.hcode.info": "Info",
+  "rune.hcode.info.title": "HCode",
+  "rune.hcode.info.body": "HCode is an independent HarmonyOS fork of OpenCode for Huawei MatePad Edge. The agent runs on the tablet: a Node server lives inside the app, and this interface opens in ArkWeb. HCode is maintained separately from the OpenCode team.",
+  "rune.hcode.help.body": "Help stays in the app. Use Back on the tablet bar to return from GitHub or another site. Sign-in talks to the local HCode server on this device.",
+  "rune.hcode.info.repo": "HCode on GitHub",
+  "rune.hcode.info.upstream": "OpenCode upstream"
 }

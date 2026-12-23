@@ -23,10 +23,19 @@ export async function buildAppArchive(channel: string, _version: string, options
       `Rune Web bundle at ${root} is incomplete (missing ${missing.join(", ")}). Rebuild packages/desktop/apps/web or pass --skip-web-ui for a headless build.`,
     )
   }
+  const files = (await collectFiles(root)).map((key) => key.replaceAll(path.sep, "/"))
+  const splitChunks = files.filter((key) => /^[a-z0-9][a-z0-9_-]*(?:\.[a-z0-9][a-z0-9_-]*)?\.[0-9a-f]{12}\.wasm$/.test(key))
+  if (splitChunks.length > 0) {
+    const splitMissing = ["split-manifest.json", "chunk-loader.js"].filter((asset) => !existsSync(path.join(root, asset)))
+    if (splitMissing.length > 0) {
+      throw new Error(
+        `Rune Web bundle at ${root} is a split build missing ${splitMissing.join(", ")}. Rebuild packages/desktop/apps/web.`,
+      )
+    }
+  }
   return AppArchive.encode(
     await Promise.all(
-      (await collectFiles(root))
-        .map((key) => key.replaceAll(path.sep, "/"))
+      files
         // Rune's web build writes `.br` sidecars alongside assets; skip them so we never double-compress.
         .filter((key) => !key.endsWith(".br") && !key.endsWith(".map") && key !== "SHA256SUMS")
         .toSorted()

@@ -211,6 +211,11 @@ if (-not $NoBuild) {
     if ($js -and [int]((& $js --version) -replace '^v(\d+).*', '$1') -lt 18) { throw "scripts/web.ps1 needs Bun or Node.js 18 or newer for its build steps; this Node is $(& $js --version)." }
   }
   if (-not $js) { throw 'scripts/web.ps1 needs Bun or Node.js 18 or newer on PATH for its build steps (scripts/web-*.mjs); neither is there.' }
+  # npm's Windows `bun.cmd` shim drops ` -e` scripts that contain quotes and still exits 0, so split-manifest.json is never written.
+  if ($js -like '*.cmd' -or $js -like '*.bat') {
+    $bunExe = Join-Path (Split-Path -Parent $js) 'node_modules\bun\bin\bun.exe'
+    if (Test-Path -LiteralPath $bunExe -PathType Leaf) { $js = $bunExe }
+  }
   Write-Host "Build steps run with $js"
   $cargoArgs = @('build', '-p', 'opencode-web', '--lib', '--target', 'wasm32-unknown-unknown')
   if ($Playground) { $cargoArgs += @('--features', 'playground') }
@@ -1008,6 +1013,9 @@ fs.writeFileSync(path.join(nextDir, 'split-manifest.json'), JSON.stringify(manif
 '@
       & $js -e $publishManifestScript $stageManifestPath $next
       if ($LASTEXITCODE) { throw "publish split-manifest.json failed ($LASTEXITCODE)" }
+      if (-not (Test-Path -LiteralPath (Join-Path $next 'split-manifest.json') -PathType Leaf)) {
+        throw "publish split-manifest.json did not write $(Join-Path $next 'split-manifest.json')"
+      }
       $chunkLoaderSrc = Join-Path $runeRoot 'scripts/web-chunk-loader.mjs'
       if (-not (Test-Path -LiteralPath $chunkLoaderSrc -PathType Leaf)) {
         throw "Missing Rune split chunk loader: $chunkLoaderSrc"

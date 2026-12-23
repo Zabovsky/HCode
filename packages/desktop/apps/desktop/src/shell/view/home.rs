@@ -180,7 +180,7 @@ pub(super) fn connection(s: &App, p: &Pal) -> El {
     } else {
         no_server_home(s, p)
     };
-    body.children(crate::speech::listening(s).then(home_heading))
+    col().key("home-page").grow(1.0).w_full().h_full().child(projects::brand(p)).child(body).children(crate::speech::listening(s).then(home_heading))
 }
 
 /// Home in the panel `panel` big, in a window `window` big (zeros when unknown: a story).
@@ -244,7 +244,7 @@ pub(crate) fn home(s: &App, p: &Pal, [panel_w, panel_h]: [f32; 2], window: [f32;
         .bar(session_view::scroller::Bar::Styled(bar))
         .build::<App>(p, viewport, col().key("home-content").w_full().items_center().child(grid))
         .grow(1.0);
-    let mut page = col().key("home-page").grow(1.0).w_full().h_full().children(crate::speech::listening(s).then(home_heading));
+    let mut page = col().key("home-page").grow(1.0).w_full().h_full().child(projects::brand(p)).children(crate::speech::listening(s).then(home_heading));
     if tier == Tier::Narrow {
         // `relative z-40 -mb-3 shrink-0 px-3 pt-3`.
         // Stacks over the Home scroller only, not over the shell's drawer scrim.

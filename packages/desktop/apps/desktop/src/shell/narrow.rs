@@ -398,6 +398,10 @@ impl NarrowHost for App {
         App::open_settings(self);
     }
 
+    fn open_help(&mut self, tx: &mut Tx) {
+        crate::info::open(self, tx);
+    }
+
     fn new_session(&mut self, tx: &mut Tx) {
         App::new_session(self, tx);
     }

@@ -1,5 +1,21 @@
 use super::*;
 
+/// Tablet/web HCode shows the product name; desktop keeps the OpenCode wordmark and egg.
+fn draft_brand(s: &App, p: &Pal, width: f32, above_h: Option<f32>) -> El {
+    #[cfg(target_arch = "wasm32")]
+    {
+        let _ = (s, width, above_h);
+        return row()
+            .key("draft-brand")
+            .w_full()
+            .pt(above_h.unwrap_or(48.0))
+            .justify_center()
+            .child(text("HCode").font(rune::TextStyle::new(28.0, 530.0).lh(36.0)).color(p.text));
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    crate::egg::view::wordmark(s, p, width, above_h.map(|a| 48.0 + a), p.dark)
+}
+
 /// Whether the new-session Easter egg is live and requires mounting the composer inline outside
 /// `RetainedRegion`.
 pub(super) fn egg_live(s: &App) -> bool {
@@ -213,7 +229,7 @@ pub(crate) fn draft_page(s: &App, p: &Pal, panel_sz: (f32, f32)) -> El {
         .key("draft-content")
         .w_full()
         .max_w(880.0)
-        .child(crate::egg::view::wordmark(s, p, width, above_h.map(|a| 48.0 + a), p.dark))
+        .child(draft_brand(s, p, width, above_h))
         .children((!draft_pills.is_empty()).then(|| {
             row().key("activity-lane").w_full().mt(16.0).mb(-24.0).gap(6.0).center_y().children(draft_pills)
         }))

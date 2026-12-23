@@ -155,6 +155,10 @@ const SPLIT_CHUNK_RE = /^[a-z0-9][a-z0-9_-]*(?:\.[a-z0-9][a-z0-9_-]*)?\.[0-9a-f]
 const splitManifestPath = join(out, "split-manifest.json")
 const chunkLoaderPath = join(out, "chunk-loader.js")
 const hasSplit = existsSync(splitManifestPath) && existsSync(chunkLoaderPath)
+const splitChunkFiles = readdirSync(out).filter((name) => SPLIT_CHUNK_RE.test(name))
+if (splitChunkFiles.length > 0 && !hasSplit) {
+  throw new Error("split wasm chunks are present but split-manifest.json or chunk-loader.js is missing")
+}
 const chunkLoaderJs = hasSplit ? Buffer.from(minifyJs(readFileSync(chunkLoaderPath, "utf8")), "utf8") : Buffer.alloc(0)
 const splitChunks = []
 let splitManifestJson = Buffer.alloc(0)
